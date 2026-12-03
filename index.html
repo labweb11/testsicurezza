@@ -1,4 +1,1957 @@
-<!DOCTYPE html>
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sicurezza Lab • Verifica 1ª Liceo Linguistico</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-slate-200 selection:text-slate-900">
+
+  <!-- Top Navbar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 rounded-xl bg-slate-800 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Sicurezza Lab • Verifica 1ª Liceo Linguistico</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">D.Lgs. 81/2008 &amp; Accordo Stato-Regioni 17 aprile 2025</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="header-timer" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-bold tabular-nums">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timer-display">25:00</span>
+        </div>
+        <button id="btn-home" onclick="confirmExitSession()" class="hidden px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          Esci
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: HOME / CONFIGURATOR ==================== -->
+    <section id="view-home" class="fade-in space-y-6">
+      <!-- Hero Banner (Blu ardesia rilassante) -->
+      <div class="bg-gradient-to-br from-slate-800 via-slate-700 to-teal-800 rounded-2xl p-6 sm:p-8 text-white shadow-md">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase">
+              Educazione Civica • Classe 1ª Liceo Linguistico
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Allenati per la verifica sulla Sicurezza</h2>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+              40 esercizi interattivi su tutti i 7 argomenti del programma: crocette, vero/falso, completamento definizioni e domande aperte con correzione guidata.
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-4 shrink-0 text-center min-w-[165px]">
+            <div class="text-3xl font-extrabold" id="home-total-count">40</div>
+            <div class="text-xs text-slate-200 font-medium mt-0.5">Domande disponibili</div>
+            <div class="mt-2 pt-2 border-t border-white/15 text-xs text-emerald-200 font-semibold">
+              4 modalità attive
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Tracker Bar (LocalStorage) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0 font-extrabold text-sm" id="stats-mastery-badge">
+            0%
+          </div>
+          <div>
+            <div class="text-sm font-bold text-slate-900">I tuoi progressi salvati sul dispositivo</div>
+            <div class="text-xs text-slate-500" id="stats-summary-line">Nessuna sessione completata finora. Inizia ad allenarti!</div>
+          </div>
+        </div>
+        <button type="button" onclick="confirmResetProgress()" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:border-rose-300 hover:bg-rose-50 text-slate-600 hover:text-rose-700 text-xs font-semibold transition">
+          Azzera statistiche
+        </button>
+      </div>
+
+      <!-- Step 1: Modalità di studio -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-800 text-xs font-extrabold flex items-center justify-center">1</span>
+            Scegli la modalità di studio
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Mode: Allenamento -->
+          <button type="button" id="mode-practice" onclick="selectMode('practice')" class="text-left p-4 rounded-2xl border-2 border-slate-800 bg-slate-50 transition relative">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-slate-800 text-white flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-900">Allenamento Libero</div>
+                  <div class="text-xs text-slate-600 mt-0.5">Spiegazione immediata dopo ogni risposta, senza limiti di tempo.</div>
+                </div>
+              </div>
+              <span id="badge-mode-practice" class="w-5 h-5 rounded-full bg-slate-800 text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+            </div>
+          </button>
+
+          <!-- Mode: Simulazione Verifica -->
+          <button type="button" id="mode-exam" onclick="selectMode('exam')" class="text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-400 bg-white transition relative">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-900">Simulazione Verifica</div>
+                  <div class="text-xs text-slate-600 mt-0.5">Prova completa con correzione finale e <strong>voto in decimi</strong>.</div>
+                </div>
+              </div>
+              <span id="badge-mode-exam" class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0 text-transparent">✓</span>
+            </div>
+            <div id="exam-options" class="hidden mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3" onclick="event.stopPropagation()">
+              <label for="toggle-timer" class="text-xs font-semibold text-slate-700 cursor-pointer flex items-center gap-2">
+                <input type="checkbox" id="toggle-timer" checked class="w-4 h-4 rounded text-slate-800 focus:ring-slate-600" />
+                Timer verifica (25 min)
+              </label>
+              <div class="flex items-center gap-1.5 text-xs">
+                <span class="text-slate-500 font-medium">Domande:</span>
+                <button type="button" onclick="setExamSize(15)" id="exam-size-15" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white font-bold">15</button>
+                <button type="button" onclick="setExamSize(20)" id="exam-size-20" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-slate-200">20</button>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Filtro per Argomento & Tipologia -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Argomenti (2 cols) -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-800 text-xs font-extrabold flex items-center justify-center">2</span>
+              Argomenti del programma
+            </h3>
+            <button type="button" onclick="toggleAllTopics()" id="btn-toggle-topics" class="text-xs font-semibold text-slate-700 hover:text-slate-900 px-2.5 py-1 rounded-lg hover:bg-slate-100 transition">
+              Deseleziona tutti
+            </button>
+          </div>
+
+          <div id="topics-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Tipologie di esercizio (1 col) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-800 text-xs font-extrabold flex items-center justify-center">3</span>
+                Tipologie
+              </h3>
+              <button type="button" onclick="toggleAllTypes()" id="btn-toggle-types" class="text-xs font-semibold text-slate-700 hover:text-slate-900 px-2 py-1 rounded-lg hover:bg-slate-100 transition">
+                Tutte
+              </button>
+            </div>
+
+            <div id="types-list" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Number of questions selector (Practice mode) -->
+          <div id="question-count-box" class="pt-4 border-t border-slate-100 space-y-2">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
+              <span>Numero domande sessione:</span>
+              <span id="filtered-available-badge" class="text-teal-700 font-bold">40 disponibili</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setQuestionLimit(10)" data-limit="10" class="limit-btn py-2 rounded-xl text-xs font-bold border border-slate-200 hover:border-slate-400 transition">10</button>
+              <button type="button" onclick="setQuestionLimit(20)" data-limit="20" class="limit-btn py-2 rounded-xl text-xs font-bold border border-slate-200 hover:border-slate-400 transition">20</button>
+              <button type="button" onclick="setQuestionLimit(0)" data-limit="0" class="limit-btn py-2 rounded-xl text-xs font-bold border-2 border-slate-800 bg-slate-100 text-slate-900 transition">Tutte</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Start CTA -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="text-sm text-slate-600">
+          <span class="font-bold text-slate-900" id="summary-selection-text">Pronto per iniziare con 40 esercizi selezionati.</span>
+          <p class="text-xs text-slate-500 mt-0.5">Puoi interrompere o ripassare gli errori al termine della prova.</p>
+        </div>
+        <button type="button" id="btn-start" onclick="startSession()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-900 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2">
+          <span>Inizia Esercitazione</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ SESSION ==================== -->
+    <section id="view-quiz" class="hidden fade-in space-y-5">
+      <!-- Progress & Metadata Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <span id="quiz-mode-pill" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-bold text-xs">Allenamento Libero</span>
+            <span id="quiz-topic-pill" class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 font-medium text-xs truncate max-w-[220px] sm:max-w-md">Argomento 1</span>
+          </div>
+          <div class="font-bold text-slate-700 tabular-nums">
+            Domanda <span id="quiz-current-num" class="text-slate-900">1</span> di <span id="quiz-total-num">15</span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-teal-700 rounded-full transition-all duration-300" style="width: 10%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-6">
+        <!-- Question Type Badge + Prompt -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span id="question-type-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
+              Scelta Multipla
+            </span>
+            <span id="question-points-badge" class="text-xs font-semibold text-slate-400">1 punto</span>
+          </div>
+          <h2 id="question-prompt" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+            Testo della domanda...
+          </h2>
+          <p id="question-hint" class="hidden text-xs sm:text-sm text-slate-500 italic"></p>
+        </div>
+
+        <!-- Dynamic Interaction Area -->
+        <div id="question-body" class="space-y-4">
+          <!-- Populated dynamically based on question type -->
+        </div>
+
+        <!-- Immediate Feedback Box -->
+        <div id="feedback-box" class="hidden rounded-2xl p-4 sm:p-5 border transition-all space-y-2">
+          <div class="flex items-center gap-2 font-bold text-sm sm:text-base" id="feedback-title"></div>
+          <p class="text-sm leading-relaxed" id="feedback-explanation"></p>
+        </div>
+
+        <!-- Card Footer Actions -->
+        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold text-sm transition disabled:opacity-40 disabled:pointer-events-none">
+            ← Precedente
+          </button>
+
+          <div class="flex items-center gap-2.5 ml-auto">
+            <button type="button" id="btn-verify" onclick="verifyCurrentAnswer()" class="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm shadow-sm transition">
+              Verifica Risposta
+            </button>
+            <button type="button" id="btn-next" onclick="nextQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-sm transition">
+              Prossima Domanda →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULTS / REPORT CARD ==================== -->
+    <section id="view-results" class="hidden fade-in space-y-6">
+      <!-- Score Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 text-center md:text-left">
+            <span id="results-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-100 text-emerald-800">
+              Ottimo lavoro!
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" id="results-title">Riepilogo dell'esercitazione</h2>
+            <p class="text-slate-600 text-sm sm:text-base max-w-xl" id="results-subtitle">
+              Analisi dettagliata delle tue risposte divisa per argomento del D.Lgs. 81/2008.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-4 shrink-0">
+            <!-- Voto in decimi -->
+            <div class="bg-slate-100 border-2 border-slate-300 rounded-2xl p-4 text-center min-w-[130px]">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Voto Liceo</div>
+              <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1" id="results-grade">8.5 / 10</div>
+              <div class="text-xs text-teal-800 font-semibold mt-0.5" id="results-percent">85% corrette</div>
+            </div>
+            <!-- Punteggio grezzo -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center min-w-[115px]">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Punteggio</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1" id="results-raw">12.5 / 15</div>
+              <div class="text-xs text-slate-500 font-medium mt-0.5" id="results-time">Tempo: --</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-6 pt-6 border-t border-slate-100 flex flex-wrap items-center gap-3">
+          <button type="button" id="btn-retry-wrong" onclick="retryWrongQuestions()" class="hidden px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span id="btn-retry-wrong-label">Ripassa solo gli errori (3)</span>
+          </button>
+          <button type="button" onclick="restartSameSession()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm shadow-sm transition">
+            Nuova sessione con stessi filtri
+          </button>
+          <button type="button" onclick="goHome()" class="px-5 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm transition">
+            Torna alla scelta argomenti
+          </button>
+        </div>
+      </div>
+
+      <!-- Topic Breakdown -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">Rendimento per Argomento (cosa ripassare)</h3>
+        <div id="results-topics-breakdown" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Detailed Question Review -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-900">Revisione dettagliata delle domande</h3>
+          <div class="flex items-center gap-2 text-xs">
+            <button type="button" onclick="filterReview('all', this)" class="review-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-white font-semibold">Tutte</button>
+            <button type="button" onclick="filterReview('wrong', this)" class="review-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200">Solo errori / parziali</button>
+          </div>
+        </div>
+        <div id="results-questions-list" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Modal Dialog -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4 fade-in">
+      <h3 id="modal-title" class="text-lg font-bold text-slate-900">Conferma</h3>
+      <p id="modal-message" class="text-sm text-slate-600 leading-relaxed">Sei sicuro?</p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button type="button" id="modal-cancel" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+          Annulla
+        </button>
+        <button type="button" id="modal-confirm" class="px-4 py-2 rounded-xl bg-slate-800 text-white font-bold text-sm hover:bg-slate-900 transition">
+          Conferma
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    Materiale didattico interattivo — Formazione Generale D.Lgs. 81/2008 &amp; Accordo Stato-Regioni 17/04/2025 (Classe 1ª Liceo Linguistico)
+  </footer>
+
+  <script>
+    // ==================== DATA: TOPICS & 4 QUESTION TYPES ====================
+    const TOPICS = [
+      { id: 1, short: "1. Concetti chiave", title: "1. Concetti chiave (Salute, Pericolo, Rischio R=P×D, Danno)" },
+      { id: 2, short: "2. Classificazione rischi", title: "2. Classificazione dei rischi (Sicurezza, Salute, Trasversali)" },
+      { id: 3, short: "3. Near Miss, Infortunio, Malattia", title: "3. Incidente (Near Miss), Infortunio e Malattia professionale" },
+      { id: 4, short: "4. Prevenzione, Protezione, DVR", title: "4. Prevenzione, Protezione, DVR (art. 28) e Misure generali (art. 15)" },
+      { id: 5, short: "5. Soggetti della prevenzione", title: "5. Soggetti del sistema (DL/DS, Preposto, Studenti, RSPP, RLS, MC)" },
+      { id: 6, short: "6. Formazione e aggiornamento", title: "6. Formazione e aggiornamento (Accordo Stato-Regioni 17/04/2025)" },
+      { id: 7, short: "7. Sistema pubblico e vigilanza", title: "7. Sistema pubblico e vigilanza (SPISAL, VVF, ARPAV, INAIL, INPS)" }
+    ];
+
+    const QUESTION_TYPES = [
+      { id: "mcq", label: "Scelta Multipla (Crocette)", badgeColor: "bg-slate-100 text-slate-800 border-slate-300" },
+      { id: "tf", label: "Vero o Falso", badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200" },
+      { id: "cloze", label: "Completamento Frasi", badgeColor: "bg-amber-50 text-amber-800 border-amber-200" },
+      { id: "open", label: "Domanda Aperta (Autovalutazione)", badgeColor: "bg-rose-50 text-rose-800 border-rose-200" }
+    ];
+
+    // ==================== QUESTION BANK (40 QUESTIONS - NO MATCHING) ====================
+    const QUESTIONS = [
+      // --- ARGOMENTO 1: CONCETTI CHIAVE ---
+      {
+        id: "q1",
+        topic: 1,
+        type: "mcq",
+        prompt: "Secondo l'OMS (1946) e l'art. 2 del D.Lgs. 81/2008, qual è la definizione corretta di 'Salute'?",
+        options: [
+          "La semplice assenza di malattia, infortunio o infermità fisica.",
+          "Uno stato di completo benessere fisico, mentale e sociale, non consistente solo in un'assenza di malattia o di infermità.",
+          "L'insieme delle norme tecniche per evitare infortuni immediati sul lavoro.",
+          "La capacità dell'organismo di recuperare dopo una malattia professionale."
+        ],
+        correct: 1,
+        explanation: "Per l'OMS e il D.Lgs. 81/2008 (art. 2), la salute abbraccia il benessere complessivo — fisico, mentale e sociale — e non coincide con la sola assenza di malattia. Inoltre l'art. 32 della Costituzione la tutela come diritto fondamentale dell'individuo e interesse della collettività."
+      },
+      {
+        id: "q2",
+        topic: 1,
+        type: "mcq",
+        prompt: "Qual è la differenza fondamentale tra 'Pericolo' e 'Rischio' secondo il Testo Unico sulla sicurezza?",
+        options: [
+          "Il pericolo è soggettivo e dipende dall'uso, mentre il rischio è una proprietà oggettiva dell'oggetto.",
+          "Sono sinonimi: entrambi indicano la probabilità che accada un infortunio.",
+          "Il pericolo è una proprietà intrinseca (oggettiva) con il potenziale di causare danni; il rischio è la probabilità di raggiungere quel danno nelle condizioni d'impiego o esposizione.",
+          "Il pericolo riguarda solo le sostanze chimiche, mentre il rischio riguarda le macchine."
+        ],
+        correct: 2,
+        explanation: "Il Pericolo (o fattore di rischio) è una condizione oggettiva, una proprietà intrinseca di un fattore avente il potenziale di causare danni. Il Rischio dipende invece dall'esposizione e dal rapporto soggettivo tra individuo e pericolo: è la probabilità che il danno potenziale si verifichi."
+      },
+      {
+        id: "q3",
+        topic: 1,
+        type: "tf",
+        prompt: "La formula semplificata per calcolare l'entità del Rischio è R = P + D, dove P è la Prevenzione e D è il Dispositivo.",
+        correct: false,
+        explanation: "Falso! La formula del rischio è R = P × D (prodotto, non somma), dove P indica la Probabilità che si verifichi il danno ipotizzato e D la Gravità massima del Danno potenziale."
+      },
+      {
+        id: "q4",
+        topic: 1,
+        type: "mcq",
+        prompt: "Nell'esempio del rumore negli ambienti di lavoro, quale combinazione identifica correttamente Pericolo, Rischio e Danno?",
+        options: [
+          "Pericolo: Ipoacusia; Rischio: Rumore; Danno: Esposizione ≥ 80 dB.",
+          "Pericolo: Rumore; Rischio: Esposizione ≥ 80 dB; Danno: Ipoacusia.",
+          "Pericolo: Esposizione ≥ 80 dB; Rischio: Tetanizzazione; Danno: Rumore.",
+          "Pericolo: Cuffie antirumore; Rischio: Rumore; Danno: Avvelenamento."
+        ],
+        correct: 1,
+        explanation: "Il Pericolo (fattore oggettivo) è il Rumore; il Rischio è l'esposizione a livelli ≥ 80 dB; il Danno sull'organismo è l'ipoacusia (riduzione dell'udito)."
+      },
+      {
+        id: "q5",
+        topic: 1,
+        type: "cloze",
+        prompt: "Completa la definizione normativa di Danno e il riferimento costituzionale alla Salute:",
+        textParts: [
+          "Riferendosi all'uomo, un danno è qualunque alterazione, ",
+          " o permanente, dell'organismo, di una sua parte o di una sua ",
+          ". La Costituzione italiana tutela la salute come diritto fondamentale all'articolo ",
+          "."
+        ],
+        blanks: [
+          { options: ["transitoria", "immaginaria", "economica"], correct: "transitoria" },
+          { options: ["funzione", "divisa", "retribuzione"], correct: "funzione" },
+          { options: ["32", "15", "81"], correct: "32" }
+        ],
+        explanation: "Il danno è qualunque alterazione, transitoria o permanente, dell'organismo, di una sua parte o di una sua funzione. L'art. 32 della Costituzione sancisce che la Repubblica tutela la salute come fondamentale diritto dell'individuo e interesse della collettività."
+      },
+      {
+        id: "q6",
+        topic: 1,
+        type: "open",
+        prompt: "Spiega con parole tue e con un esempio concreto la differenza tra Pericolo, Rischio e Danno.",
+        modelAnswer: "Il Pericolo è una proprietà intrinseca e oggettiva di un oggetto, sostanza o ambiente che ha il potenziale di causare un danno (es. un pavimento bagnato e scivoloso, oppure un filo elettrico scoperto). Il Rischio è la probabilità che il danno si verifichi effettivamente in base alle condizioni di esposizione o impiego (es. camminare sul pavimento bagnato con rischio di scivolamento, o toccare il filo scoperto con rischio di folgorazione). Il Danno è l'alterazione fisica o funzionale che colpisce la persona se l'evento accade (es. una frattura o la tetanizzazione).",
+        keywords: ["oggettiva", "intrinseca", "probabilità", "esposizione", "alterazione", "esempio", "frattura", "scivoloso"],
+        explanation: "Ricorda la sequenza logica: il Pericolo esiste a prescindere (proprietà intrinseca), il Rischio nasce quando ci si espone al pericolo (R = P × D), e il Danno è la conseguenza concreta sulla salute."
+      },
+      {
+        id: "q41",
+        topic: 1,
+        type: "tf",
+        prompt: "In un'impalcatura priva di parapetti, la possibilità che un operaio cada costituisce il 'Pericolo', mentre l'impalcatura senza parapetti costituisce il 'Rischio'.",
+        correct: false,
+        explanation: "Falso, sono invertiti! L'impalcatura priva di parapetti è la condizione oggettiva (Pericolo); la possibilità che un operaio cada è il Rischio; la frattura conseguente è il Danno."
+      },
+
+      // --- ARGOMENTO 2: CLASSIFICAZIONE DEI RISCHI ---
+      {
+        id: "q7",
+        topic: 2,
+        type: "mcq",
+        prompt: "In quali tre grandi categorie si suddividono i rischi lavorativi secondo la classificazione tradizionale?",
+        options: [
+          "Rischi lievi, rischi medi e rischi gravi.",
+          "Rischi per la sicurezza (infortunistici), rischi per la salute (igienico-ambientali) e rischi trasversali.",
+          "Rischi scolastici, rischi industriali e rischi domestici.",
+          "Rischi interni, rischi esterni e rischi ambientali."
+        ],
+        correct: 1,
+        explanation: "I rischi lavorativi si dividono in: 1) Rischi per la sicurezza (natura infortunistica); 2) Rischi per la salute (natura igienico-ambientale); 3) Rischi per la salute e la sicurezza (rischi cosiddetti trasversali)."
+      },
+      {
+        id: "q8",
+        topic: 2,
+        type: "mcq",
+        prompt: "A quale categoria di rischio appartengono rumore, vibrazioni, radiazioni, microclima e illuminazione?",
+        options: [
+          "Rischi per la salute — Agenti Fisici.",
+          "Rischi per la sicurezza — Carenze strutturali.",
+          "Rischi trasversali — Fattori psicologici.",
+          "Rischi per la salute — Agenti Biologici."
+        ],
+        correct: 0,
+        explanation: "Rumore, vibrazioni, radiazioni, microclima e illuminazione sono agenti fisici e rientrano nei rischi per la salute (di natura igienico-ambientale)."
+      },
+      {
+        id: "q9",
+        topic: 2,
+        type: "tf",
+        prompt: "I fattori ergonomici (come l'adeguatezza delle attrezzature alla postura e le norme di comportamento) rientrano tra i rischi di tipo trasversale.",
+        correct: true,
+        explanation: "Vero! I rischi trasversali (per la salute e la sicurezza) comprendono l'organizzazione del lavoro (es. movimentazione manuale dei carichi, turni), i fattori psicologici e i fattori ergonomici."
+      },
+      {
+        id: "q10",
+        topic: 2,
+        type: "mcq",
+        prompt: "Quale tra i seguenti NON è un esempio di rischio per la sicurezza (natura infortunistica)?",
+        options: [
+          "Cadute dall'alto o scivolamenti su pavimento bagnato.",
+          "Schiacciamenti, tagli, abrasioni o proiezione di schegge.",
+          "Esposizione prolungata a microclima sfavorevole o illuminazione insufficiente.",
+          "Carenza di pulsanti di emergenza su macchine e apparecchiature."
+        ],
+        correct: 2,
+        explanation: "Microclima e illuminazione sono agenti fisici e rientrano quindi nei rischi per la salute (igienico-ambientali), non nei rischi per la sicurezza (infortunistici)."
+      },
+      {
+        id: "q11",
+        topic: 2,
+        type: "cloze",
+        prompt: "Completa lo schema delle tre categorie di rischio:",
+        textParts: [
+          "I rischi legati a macchine, impianti elettrici e incendi sono rischi per la ",
+          " (natura infortunistica). L'esposizione ad agenti chimici, fisici o biologici rientra nei rischi per la ",
+          ". Infine, i fattori psicologici, ergonomici e l'organizzazione del lavoro costituiscono i rischi ",
+          "."
+        ],
+        blanks: [
+          { options: ["sicurezza", "privacy", "retribuzione"], correct: "sicurezza" },
+          { options: ["salute", "struttura", "vigilanza"], correct: "salute" },
+          { options: ["trasversali", "temporanei", "non delegabili"], correct: "trasversali" }
+        ],
+        explanation: "Rischi per la sicurezza = natura infortunistica; Rischi per la salute = natura igienico-ambientale (chimici, fisici, biologici); Rischi trasversali = organizzazione del lavoro, fattori psicologici ed ergonomici."
+      },
+
+      // --- ARGOMENTO 3: INCIDENTE, INFORTUNIO, MALATTIA PROFESSIONALE ---
+      {
+        id: "q12",
+        topic: 3,
+        type: "mcq",
+        prompt: "Che cos'è un 'Near Miss' (o incidente / infortunio mancato)?",
+        options: [
+          "Un infortunio lieve che richiede meno di tre giorni di prognosi.",
+          "Un evento imprevisto e non voluto che, per pura fortuna, non causa danni o infortuni a persone o cose, ma aveva il potenziale per farlo.",
+          "Una malattia professionale diagnosticata prima che compaiano i sintomi.",
+          "Un errore volontario del lavoratore che viene sanzionato dal preposto."
+        ],
+        correct: 1,
+        explanation: "Il near miss (infortunio mancato) è un campanello d'allarme fondamentale: un evento non voluto che non ha provocato danni solo per circostanze fortuite, ma che va analizzato per prevenire futuri infortuni reali."
+      },
+      {
+        id: "q13",
+        topic: 3,
+        type: "mcq",
+        prompt: "Quali sono le tre caratteristiche che devono essere presenti affinché un evento sia riconosciuto come 'Infortunio sul lavoro'?",
+        options: [
+          "Causa graduale, danno permanente e responsabilità penale del datore di lavoro.",
+          "Rilevanza clinica (gravità), nesso causa-effetto (causalità) e danno a breve distanza di tempo (criterio cronologico, causa violenta).",
+          "Assenza dal lavoro superiore a 40 giorni, ricovero ospedaliero e intervento dei Vigili del Fuoco.",
+          "Esposizione pluriennale, presenza di agenti chimici e visita del Medico Competente."
+        ],
+        correct: 1,
+        explanation: "L'infortunio è un evento lesivo accaduto per causa violenta in occasione di lavoro, caratterizzato da: 1) rilevanza clinica; 2) nesso causa-effetto; 3) danno a breve distanza di tempo (criterio cronologico)."
+      },
+      {
+        id: "q14",
+        topic: 3,
+        type: "tf",
+        prompt: "La malattia professionale agisce sempre in modo violento e immediato, provocando un danno istantaneo durante il turno di lavoro.",
+        correct: false,
+        explanation: "Falso! Questa è la caratteristica dell'infortunio (causa violenta e danno a breve distanza di tempo). La malattia professionale ha invece una causa che agisce sempre in modo graduale e progressivo nel tempo (es. ipoacusia da rumore o broncopatie da vapori irritanti)."
+      },
+      {
+        id: "q15",
+        topic: 3,
+        type: "cloze",
+        prompt: "Completa gli esempi classici di malattie professionali studiati nel modulo:",
+        textParts: [
+          "L'esposizione prolungata a rumore eccessivo provoca ",
+          "; l'inalazione ripetuta di dosi modeste di vapori irritanti può causare ",
+          "; infine, l'esposizione prolungata a radiazioni non ionizzanti può provocare la ",
+          "."
+        ],
+        blanks: [
+          { options: ["ipoacusia", "frattura", "tetanizzazione"], correct: "ipoacusia" },
+          { options: ["broncopatie", "ustioni immediate", "miopia"], correct: "broncopatie" },
+          { options: ["cataratta", "contusione", "dermatite istantanea"], correct: "cataratta" }
+        ],
+        explanation: "Gli esempi di malattie professionali del modulo sono: ipoacusia da rumore eccessivo, broncopatie da inalazione ripetuta di vapori irritanti e cataratta da esposizione prolungata a radiazioni non ionizzanti."
+      },
+      {
+        id: "q16",
+        topic: 3,
+        type: "open",
+        prompt: "Confronta 'Infortunio' e 'Malattia professionale': quali sono le differenze principali riguardo alle cause, ai tempi di insorgenza e alle conseguenze?",
+        modelAnswer: "L'infortunio è un evento lesivo che avviene per causa violenta in occasione di lavoro e produce un danno a breve distanza di tempo (criterio cronologico), oltre a richiedere rilevanza clinica e nesso causa-effetto; può causare morte, inabilità permanente (parziale o assoluta) o inabilità temporanea assoluta con astensione dal lavoro. La malattia professionale, invece, è una patologia la cui causa agisce in modo graduale e progressivo nel tempo ed è direttamente identificabile in un fattore di rischio presente nell'ambiente di lavoro (come nel caso dell'ipoacusia da rumore o delle broncopatie da vapori irritanti).",
+        keywords: ["violenta", "breve", "cronologico", "graduale", "progressivo", "inabilità", "causa-effetto"],
+        explanation: "La distinzione cardine per la verifica è: Infortunio = causa violenta + danno a breve distanza di tempo; Malattia professionale = azione graduale e progressiva nel tempo."
+      },
+
+      // --- ARGOMENTO 4: PREVENZIONE, PROTEZIONE, DVR, ART. 15 ---
+      {
+        id: "q17",
+        topic: 4,
+        type: "mcq",
+        prompt: "Qual è la differenza principale tra misure di 'Prevenzione' e misure di 'Protezione'?",
+        options: [
+          "La prevenzione riduce la gravità del danno, mentre la protezione elimina il pericolo alla radice.",
+          "La prevenzione tende ad abbattere la probabilità (P) che si verifichi il danno; la protezione tende a ridurre la gravità (D) dell'eventuale danno.",
+          "La prevenzione è obbligatoria solo nelle fabbriche, la protezione solo nelle scuole.",
+          "La prevenzione riguarda i dispositivi individuali (DPI), mentre la protezione riguarda la formazione."
+        ],
+        correct: 1,
+        explanation: "Nella formula R = P × D, la Prevenzione agisce su P (riducendo la probabilità che l'evento dannoso accada tramite progettazione sicura, formazione, procedure), mentre la Protezione (collettiva o individuale, DPI) agisce su D, riducendo l'esposizione e la gravità delle conseguenze."
+      },
+      {
+        id: "q18",
+        topic: 4,
+        type: "mcq",
+        prompt: "In che cosa consiste la 'Prevenzione secondaria'?",
+        options: [
+          "Nell'eliminazione totale dei fattori di rischio prima che si verifichi un infortunio.",
+          "Nella diagnosi precoce del danno alla salute, prima che si manifestino i sintomi e il danno diventi irreversibile.",
+          "Nelle misure riabilitative per impedire che un danno già presente possa aggravarsi.",
+          "Nella consegna dei guanti e degli occhiali protettivi agli studenti."
+        ],
+        correct: 1,
+        explanation: "La prevenzione primaria elimina/contiene i fattori di rischio; la prevenzione secondaria punta alla diagnosi precoce prima dei sintomi; la prevenzione terziaria impedisce l'aggravamento di un danno già presente."
+      },
+      {
+        id: "q19",
+        topic: 4,
+        type: "tf",
+        prompt: "Secondo l'art. 15 del D.Lgs. 81/2008 ('Misure generali di tutela'), i Dispositivi di Protezione Individuale (DPI) hanno sempre la priorità rispetto alle misure di protezione collettiva.",
+        correct: false,
+        explanation: "Falso! L'art. 15 stabilisce esattamente il contrario: occorre dare la priorità alle misure di protezione collettiva (es. parapetti, cappe aspiranti) rispetto alle misure di protezione individuale (es. imbracature, mascherine)."
+      },
+      {
+        id: "q20",
+        topic: 4,
+        type: "mcq",
+        prompt: "Cosa stabilisce l'art. 15 del D.Lgs. 81/2008 riguardo ai costi delle misure di sicurezza?",
+        options: [
+          "Sono divisi al 50% tra datore di lavoro e lavoratori.",
+          "Le misure relative alla sicurezza, all'igiene e alla salute durante il lavoro non devono in nessun caso comportare oneri finanziari per i lavoratori.",
+          "I lavoratori pagano i propri DPI, mentre il datore di lavoro paga la formazione.",
+          "Sono a carico dello studente o del lavoratore solo in caso di smarrimento."
+        ],
+        correct: 1,
+        explanation: "Uno dei principi cardine dell'art. 15 (e dei diritti dei lavoratori) è che le misure di sicurezza non devono mai comportare oneri finanziari per i lavoratori."
+      },
+      {
+        id: "q21",
+        topic: 4,
+        type: "cloze",
+        prompt: "Completa le informazioni relative al Documento di Valutazione dei Rischi (DVR — art. 28 D.Lgs. 81/2008):",
+        textParts: [
+          "Il DVR viene elaborato dal ",
+          " (obbligo non delegabile) con la collaborazione dell'RSPP e del ",
+          ". Tra i rischi specifici da valutare rientrano anche quelli legati allo ",
+          " lavoro-correlato e alle lavoratrici in stato di gravidanza."
+        ],
+        blanks: [
+          { options: ["Datore di Lavoro", "Rappresentante dei Lavoratori (RLS)", "Preposto"], correct: "Datore di Lavoro" },
+          { options: ["Medico Competente", "Ministero dell'Interno", "Sindaco"], correct: "Medico Competente" },
+          { options: ["stress", "reddito", "trasporto"], correct: "stress" }
+        ],
+        explanation: "La valutazione dei rischi e la redazione del DVR (art. 28) sono obblighi non delegabili del Datore di Lavoro, che si avvale della collaborazione di RSPP e Medico Competente (oltre a consultare preventivamente l'RLS)."
+      },
+      {
+        id: "q39",
+        topic: 4,
+        type: "mcq",
+        prompt: "Cosa si intende per 'DPI' (Dispositivo di Protezione Individuale)?",
+        options: [
+          "Qualsiasi attrezzatura destinata ad essere indossata e tenuta dal lavoratore allo scopo di proteggerlo contro uno o più rischi suscettibili di minacciarne la sicurezza o la salute.",
+          "Un documento redatto dal Medico Competente ogni anno.",
+          "Il piano di evacuazione affisso nei corridoi della scuola.",
+          "Una sanzione amministrativa applicata dall'Ispettorato del Lavoro."
+        ],
+        correct: 0,
+        explanation: "I DPI (es. guanti, occhiali protettivi, camici, otoprotettori, scarpe antinfortunistiche) sono dispositivi indossati dal singolo lavoratore/studente per proteggersi dai rischi residui che non possono essere eliminati con misure collettive."
+      },
+
+      // --- ARGOMENTO 5: SOGGETTI DEL SISTEMA DI PREVENZIONE ---
+      {
+        id: "q22",
+        topic: 5,
+        type: "mcq",
+        prompt: "Quali sono i DUE obblighi NON delegabili del Datore di Lavoro secondo l'art. 17 del D.Lgs. 81/2008?",
+        options: [
+          "La nomina del Medico Competente e la consegna dei DPI.",
+          "La valutazione di tutti i rischi (con conseguente elaborazione del DVR) e la designazione dell'RSPP.",
+          "La sorveglianza sanitaria e l'organizzazione delle prove di evacuazione.",
+          "La formazione dei preposti e la vidimazione del registro infortuni."
+        ],
+        correct: 1,
+        explanation: "Il Datore di Lavoro (a scuola il Dirigente Scolastico) non può mai delegare: a) la valutazione dei rischi e la redazione del DVR; b) la nomina del Responsabile del Servizio di Prevenzione e Protezione (RSPP)."
+      },
+      {
+        id: "q23",
+        topic: 5,
+        type: "mcq",
+        prompt: "In quale circostanza gli studenti di un istituto scolastico sono equiparati ai 'lavoratori' ai sensi dell'art. 2 del D.Lgs. 81/2008?",
+        options: [
+          "Sempre, dal momento in cui varcano il cancello della scuola fino all'uscita.",
+          "Solo durante le gite scolastiche all'estero.",
+          "Limitatamente ai periodi in cui sono effettivamente applicati in laboratori, uso di attrezzature di lavoro, agenti chimici/fisici/biologici o videoterminali (VDT) in aula informatica.",
+          "Mai, perché gli studenti sono minorenni e non percepiscono retribuzione."
+        ],
+        correct: 2,
+        explanation: "L'art. 2 del D.Lgs. 81/2008 equipara gli allievi ai lavoratori limitatamente al periodo in cui fanno uso di laboratori, attrezzature di lavoro, agenti chimici/fisici/biologici e videoterminali (VDT) in aula informatica."
+      },
+      {
+        id: "q24",
+        topic: 5,
+        type: "cloze",
+        prompt: "Completa i ruoli delle principali figure del sistema di prevenzione:",
+        textParts: [
+          "A scuola il ruolo di Datore di Lavoro è svolto dal ",
+          ". La sorveglianza sanitaria e il giudizio di idoneità spettano al ",
+          ", mentre il ",
+          " è eletto dai lavoratori per rappresentarli sulla sicurezza senza avere responsabilità penale sull'ottemperanza alle norme."
+        ],
+        blanks: [
+          { options: ["Dirigente Scolastico", "Rappresentante di Classe", "Medico Competente"], correct: "Dirigente Scolastico" },
+          { options: ["Medico Competente", "Preposto", "Vigile del Fuoco"], correct: "Medico Competente" },
+          { options: ["RLS", "RSPP", "Datore di Lavoro"], correct: "RLS" }
+        ],
+        explanation: "Dirigente Scolastico = Datore di lavoro; Medico Competente = sorveglianza sanitaria e giudizi di idoneità; RLS = Rappresentante dei Lavoratori per la Sicurezza (responsabilità morale, non penale)."
+      },
+      {
+        id: "q25",
+        topic: 5,
+        type: "tf",
+        prompt: "Un lavoratore designato dal Datore di Lavoro come incaricato al Primo Soccorso o all'Antincendio può rifiutare liberamente l'incarico anche senza un giustificato motivo.",
+        correct: false,
+        explanation: "Falso! Ai sensi dell'art. 43 del D.Lgs. 81/2008, i lavoratori designati quali incaricati al Primo Soccorso o alla Prevenzione Incendi non possono rifiutare la designazione, se non per un giustificato motivo."
+      },
+      {
+        id: "q26",
+        topic: 5,
+        type: "mcq",
+        prompt: "Quale responsabilità hanno gli incaricati di Primo Soccorso e Antincendio durante un'emergenza?",
+        options: [
+          "Nessuna responsabilità di alcun tipo.",
+          "Non hanno obblighi penali sulla gestione normativa della sicurezza aziendale, ma rispondono penalmente per 'omissione di soccorso' (art. 593 Codice Penale).",
+          "Rispondono penalmente al posto del Datore di Lavoro per la mancata redazione del DVR.",
+          "Possono comminare multe ai colleghi che non evacuano rapidamente."
+        ],
+        correct: 1,
+        explanation: "Gli addetti alle emergenze non hanno responsabilità penali legate all'organizzazione della sicurezza (che spettano a DL/Dirigenti/Preposti), ma hanno responsabilità penale per omissione di soccorso (art. 593 c.p.)."
+      },
+      {
+        id: "q27",
+        topic: 5,
+        type: "tf",
+        prompt: "Il decreto del 20 settembre 2023 ha rivalutato le ammende e le sanzioni amministrative pecuniarie del D.Lgs. 81/2008 nella misura del 15,9% a decorrere dal 1° luglio 2023.",
+        correct: true,
+        explanation: "Vero! Il decreto direttoriale del Ministero del Lavoro del 20 settembre 2023 ha disposto la rivalutazione quinquennale del 15,9% degli importi delle ammende e sanzioni amministrative pecuniarie previste dal D.Lgs. 81/2008."
+      },
+      {
+        id: "q28",
+        topic: 5,
+        type: "open",
+        prompt: "Spiega chi è il Preposto (art. 19 D.Lgs. 81/2008) e quali poteri/obblighi ha se nota un lavoratore o uno studente in laboratorio che non rispetta le norme di sicurezza.",
+        modelAnswer: "Il Preposto è la persona che, in ragione delle competenze professionali e nei limiti dei poteri gerarchici e funzionali adeguati all'incarico (a scuola, ad esempio, il docente durante le attività di laboratorio), sovrintende all'attività e garantisce l'attuazione delle direttive ricevute. Se rileva comportamenti non conformi alle disposizioni di sicurezza o all'uso dei DPI, deve intervenire per modificare il comportamento fornendo le necessarie indicazioni; in caso di persistenza dell'inosservanza o di pericolo grave e immediato, deve interrompere temporaneamente l'attività e informare tempestivamente i superiori diretti (Dirigente/Datore di lavoro).",
+        keywords: ["sovrintende", "vigila", "dpi", "intervenire", "interrompere", "informare", "pericolo"],
+        explanation: "Ricorda i verbi chiave del Preposto: sovrintendere, vigilare, intervenire per correggere, interrompere l'attività in caso di pericolo/inosservanza e segnalare al Datore di Lavoro o Dirigente."
+      },
+      {
+        id: "q40",
+        topic: 5,
+        type: "mcq",
+        prompt: "Chi partecipa alla 'riunione periodica' sulla sicurezza che il Datore di Lavoro deve indire almeno una volta all'anno?",
+        options: [
+          "Solo gli studenti rappresentanti di classe e i genitori.",
+          "Datore di Lavoro (o suo rappresentante), RSPP, Medico Competente (ove nominato) e RLS.",
+          "Esclusivamente gli ispettori dello SPISAL e i Vigili del Fuoco.",
+          "Tutti i lavoratori dell'azienda insieme ai fornitori esterni."
+        ],
+        correct: 1,
+        explanation: "Alla riunione periodica annuale (art. 35 D.Lgs. 81/2008) partecipano il Datore di Lavoro (o suo rappresentante), l'RSPP, il Medico Competente e l'RLS, per esaminare il DVR, l'andamento degli infortuni, i DPI e i programmi di formazione."
+      },
+
+      // --- ARGOMENTO 6: FORMAZIONE E AGGIORNAMENTO ---
+      {
+        id: "q29",
+        topic: 6,
+        type: "mcq",
+        prompt: "Quante ore dura il modulo di Formazione Generale per i lavoratori e qual è la sua validità nel tempo?",
+        options: [
+          "4 ore; costituisce credito formativo permanente (non scade).",
+          "8 ore; va ripetuto integralmente ogni 2 anni.",
+          "12 ore; vale solo per la singola azienda in cui viene svolto.",
+          "6 ore; costituisce credito formativo quinquennale."
+        ],
+        correct: 0,
+        explanation: "La Formazione Generale ha durata minima di 4 ore, si conclude con test finale e questionario di gradimento e costituisce credito formativo permanente."
+      },
+      {
+        id: "q30",
+        topic: 6,
+        type: "mcq",
+        prompt: "In quale fascia di rischio ATECO rientra il settore Istruzione (ATECO 85 — Scuola) e quante ore minime richiede la Formazione Specifica?",
+        options: [
+          "Rischio Basso — 4 ore.",
+          "Rischio Medio — 8 ore.",
+          "Rischio Alto — 12 ore.",
+          "Nessuna formazione specifica è prevista per le scuole."
+        ],
+        correct: 1,
+        explanation: "La durata della formazione specifica dipende dalla fascia di rischio ATECO: 4 ore (rischio basso), 8 ore (rischio medio, in cui rientra l'ATECO 85 Istruzione) e 12 ore (rischio alto)."
+      },
+      {
+        id: "q31",
+        topic: 6,
+        type: "cloze",
+        prompt: "Completa le regole sulle durate dei corsi e sugli aggiornamenti (D.Lgs. 81/2008 e Accordo Stato-Regioni 17 aprile 2025):",
+        textParts: [
+          "I corsi per Dirigenti e per Preposti hanno entrambi una durata minima di ",
+          " ore. L'aggiornamento periodico ha durata minima di 6 ore, con cadenza ",
+          " per lavoratori e dirigenti, mentre per i preposti l'aggiornamento è ",
+          "."
+        ],
+        blanks: [
+          { options: ["12", "4", "6"], correct: "12" },
+          { options: ["quinquennale", "annuale", "mensile"], correct: "quinquennale" },
+          { options: ["biennale", "decennale", "facoltativo"], correct: "biennale" }
+        ],
+        explanation: "Corso Dirigenti = 12 ore (aggiornamento 6 ore ogni 5 anni); Corso Preposti = 12 ore dopo formazione lavoratori (aggiornamento 6 ore ogni 2 anni, cioè biennale); Lavoratori = aggiornamento 6 ore ogni 5 anni."
+      },
+      {
+        id: "q32",
+        topic: 6,
+        type: "tf",
+        prompt: "Per accedere al corso di formazione per Preposti (12 ore) è necessario aver prima frequentato la formazione generale e specifica per lavoratori.",
+        correct: true,
+        explanation: "Vero! La formazione generale e specifica per lavoratori è un requisito di accesso obbligatorio prima di poter frequentare il modulo aggiuntivo di 12 ore per Preposti."
+      },
+
+      // --- ARGOMENTO 7: SISTEMA DI PREVENZIONE PUBBLICO E VIGILANZA ---
+      {
+        id: "q33",
+        topic: 7,
+        type: "mcq",
+        prompt: "Che cos'è lo SPISAL e quale qualifica rivestono i suoi ispettori durante l'attività di vigilanza?",
+        options: [
+          "Un sindacato scolastico; i suoi membri sono rappresentanti degli studenti.",
+          "Il Servizio di Prevenzione, Igiene e Sicurezza negli Ambienti di Lavoro (dell'ULSS); i suoi ispettori hanno qualifica di Ufficiali di Polizia Giudiziaria (UPG).",
+          "L'ente che paga le pensioni di vecchiaia; i suoi funzionari sono giudici civili.",
+          "Un'azienda privata che vende estintori alle scuole."
+        ],
+        correct: 1,
+        explanation: "Lo SPISAL (Servizio Prevenzione Igiene Sicurezza negli Ambienti di Lavoro, all'interno del Dipartimento di Prevenzione dell'ULSS) svolge vigilanza, assistenza e informazione; i suoi ispettori sono Ufficiali di Polizia Giudiziaria di nomina prefettizia con facoltà di prescrizione."
+      },
+      {
+        id: "q34",
+        topic: 7,
+        type: "mcq",
+        prompt: "Qual è la differenza principale tra le prestazioni erogate dall'INAIL e quelle erogate dall'INPS?",
+        options: [
+          "L'INAIL tutela contro infortuni sul lavoro e malattie professionali; l'INPS eroga le pensioni e l'indennità economica per malattia comune o gravidanza.",
+          "L'INAIL controlla gli impianti antincendio delle scuole; l'INPS rilascia il Certificato di Prevenzione Incendi.",
+          "L'INAIL tutela solo gli studenti; l'INPS tutela solo i dirigenti scolastici.",
+          "Non c'è differenza: sono due nomi diversi dello stesso ente."
+        ],
+        correct: 0,
+        explanation: "L'INAIL è l'Istituto Nazionale per l'Assicurazione contro gli Infortuni sul Lavoro (e malattie professionali); l'INPS eroga le rendite pensionistiche e l'indennità sostitutiva della retribuzione per malattia comune o maternità."
+      },
+      {
+        id: "q35",
+        topic: 7,
+        type: "mcq",
+        prompt: "In che modo l'INAIL tutela gli studenti delle scuole superiori?",
+        options: [
+          "Li copre solo se hanno compiuto 18 anni.",
+          "Copre gli infortuni durante attività didattiche, laboratoriali, uscite e viaggi d'istruzione, e copre anche il tragitto casa-scuola/azienda per gli studenti impegnati nei PCTO.",
+          "Copre esclusivamente il tragitto casa-scuola di tutti i giorni, ma non le ore di laboratorio.",
+          "Non tutela mai gli studenti, ma solo i docenti e il personale ATA."
+        ],
+        correct: 1,
+        explanation: "Per gli studenti, l'INAIL copre ogni infortunio durante attività didattiche, ricreative, laboratoriali, uscite e viaggi d'istruzione; inoltre copre il tragitto in itinere per gli studenti impegnati nei Percorsi per le Competenze Trasversali e per l'Orientamento (PCTO)."
+      },
+      {
+        id: "q36",
+        topic: 7,
+        type: "tf",
+        prompt: "L'assicurazione INAIL esonera sempre e comunque il Datore di Lavoro da qualsiasi responsabilità civile e penale, anche se ha violato gravemente le norme di prevenzione.",
+        correct: false,
+        explanation: "Falso! L'INAIL esonera il datore di lavoro dalla responsabilità civile, SALVO i casi in cui, in sede penale o civile, sia riconosciuta una sua responsabilità per reato commesso con violazione delle norme di prevenzione e igiene sul lavoro."
+      },
+      {
+        id: "q37",
+        topic: 7,
+        type: "mcq",
+        prompt: "Quali impianti sono sottoposti alle verifiche periodiche del Servizio Antinfortunistica e Impiantistica dell'ARPAV?",
+        options: [
+          "Solo i computer delle aule di informatica e le lavagne LIM.",
+          "Ascensori e mezzi di sollevamento, impianti elettrici speciali e di messa a terra, protezione contro le scariche atmosferiche e apparecchi a pressione.",
+          "Esclusivamente gli estintori portatili e le porte tagliafuoco.",
+          "I veicoli privati dei docenti parcheggiati nel cortile della scuola."
+        ],
+        correct: 1,
+        explanation: "Oltre al monitoraggio ambientale (aria, acqua, suolo, rumore, campi elettromagnetici, radon), ARPAV effettua verifiche periodiche su ascensori/sollevamento, impianti di messa a terra, protezione scariche atmosferiche e apparecchi a pressione."
+      },
+      {
+        id: "q38",
+        topic: 7,
+        type: "cloze",
+        prompt: "Completa il confronto tra Ispettorato del Lavoro, SPISAL e Vigili del Fuoco:",
+        textParts: [
+          "L'Ispettorato del Lavoro vigila principalmente su contratti, orari, paghe, lavoro minorile e ",
+          " madri; in materia di sicurezza interviene previa comunicazione allo ",
+          ". I Vigili del Fuoco rilasciano e controllano il ",
+          " (Certificato di Prevenzione Incendi), obbligatorio anche per gli istituti scolastici."
+        ],
+        blanks: [
+          { options: ["lavoratrici", "studentesse", "pensionate"], correct: "lavoratrici" },
+          { options: ["SPISAL", "INPS", "Comune"], correct: "SPISAL" },
+          { options: ["CPI", "DVR", "DPI"], correct: "CPI" }
+        ],
+        explanation: "L'Ispettorato del Lavoro controlla rapporti contrattuali, orari, minori e lavoratrici madri (coordinandosi con lo SPISAL per la sicurezza). I Vigili del Fuoco gestiscono la vigilanza antincendio e il CPI."
+      },
+      {
+        id: "q42",
+        topic: 7,
+        type: "open",
+        prompt: "Descrivi brevemente i compiti principali di almeno tre enti del sistema di prevenzione pubblico (a scelta tra SPISAL, Vigili del Fuoco, ARPAV, INAIL, Ispettorato del Lavoro).",
+        modelAnswer: "1) SPISAL (ULSS): svolge attività di vigilanza, assistenza e informazione nei luoghi di lavoro; i suoi ispettori sono Ufficiali di Polizia Giudiziaria che verificano l'applicazione delle norme, misurano gli inquinanti e indagano su infortuni e malattie professionali. 2) Vigili del Fuoco: vigilano sulla prevenzione incendi e sull'esodo in emergenza, controllano il Certificato di Prevenzione Incendi (CPI) anche nelle scuole e verificano vie di fuga e mezzi di estinzione. 3) INAIL: assicura lavoratori e studenti (in laboratorio, uscite e PCTO) contro infortuni e malattie professionali, fornendo cure sanitarie, riabilitazione e indennizzi economici.",
+        keywords: ["spisal", "vigili del fuoco", "inail", "arpav", "ispettorato", "polizia giudiziaria", "cpi", "assicura"],
+        explanation: "Saper distinguere con chiarezza le competenze degli enti pubblici (chi controlla l'igiene/sicurezza, chi gli incendi, chi l'ambiente/impianti e chi assicura) è un classico quesito da verifica."
+      }
+    ];
+
+    // ==================== LOCAL STORAGE PROGRESS ====================
+    const STORAGE_KEY = "sicurezza_lab_linguistico_v1";
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { sessionsCompleted: 0, questionHistory: {} };
+        const parsed = JSON.parse(raw);
+        return {
+          sessionsCompleted: parsed.sessionsCompleted || 0,
+          questionHistory: parsed.questionHistory || {}
+        };
+      } catch (e) {
+        return { sessionsCompleted: 0, questionHistory: {} };
+      }
+    }
+
+    function saveProgress(progressData) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progressData));
+      } catch (e) {
+        // Ignore storage errors if private mode blocks localStorage
+      }
+    }
+
+    function updateStatsBanner() {
+      const progress = loadProgress();
+      const answeredIds = Object.keys(progress.questionHistory);
+      const totalQ = QUESTIONS.length;
+      const masteredCount = answeredIds.filter(id => progress.questionHistory[id] >= 1).length;
+      const pct = totalQ > 0 ? Math.round((masteredCount / totalQ) * 100) : 0;
+
+      document.getElementById("stats-mastery-badge").textContent = `${pct}%`;
+      const summaryEl = document.getElementById("stats-summary-line");
+      if (progress.sessionsCompleted === 0 && answeredIds.length === 0) {
+        summaryEl.textContent = "Nessuna sessione completata finora. Inizia ad allenarti!";
+      } else {
+        summaryEl.textContent = `${masteredCount} su ${totalQ} domande padroneggiate • ${progress.sessionsCompleted} sessioni completate`;
+      }
+    }
+
+    function confirmResetProgress() {
+      showModal(
+        "Azzerare le statistiche?",
+        "Tutti i progressi salvati su questo browser verranno cancellati definitivamente.",
+        () => {
+          localStorage.removeItem(STORAGE_KEY);
+          updateStatsBanner();
+          closeModal();
+        },
+        false
+      );
+    }
+
+    // ==================== STATE ====================
+    let state = {
+      mode: 'practice', // 'practice' | 'exam'
+      selectedTopics: new Set(TOPICS.map(t => t.id)),
+      selectedTypes: new Set(QUESTION_TYPES.map(t => t.id)),
+      questionLimit: 0, // 0 = all in practice mode
+      examSize: 15, // 15 or 20 in exam mode
+      timerSeconds: 25 * 60,
+      timerInterval: null,
+      startTime: null,
+      elapsedSeconds: 0,
+
+      // Session data
+      sessionQuestions: [],
+      currentIndex: 0,
+      answers: {}, // { [questionId]: { userAnswer, isVerified, score } }
+      lastWrongQuestions: []
+    };
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("home-total-count").textContent = QUESTIONS.length;
+      renderTopicFilters();
+      renderTypeFilters();
+      updateSelectionSummary();
+      updateStatsBanner();
+    });
+
+    function renderTopicFilters() {
+      const container = document.getElementById("topics-list");
+      container.innerHTML = TOPICS.map(t => {
+        const count = QUESTIONS.filter(q => q.topic === t.id).length;
+        const checked = state.selectedTopics.has(t.id);
+        return `
+          <button type="button" onclick="toggleTopic(${t.id})"
+            class="text-left p-3 rounded-xl border transition flex items-start gap-2.5 ${checked ? 'border-slate-800 bg-slate-100/80 text-slate-900' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'}">
+            <span class="mt-0.5 w-4 h-4 rounded flex items-center justify-center text-[11px] font-bold shrink-0 ${checked ? 'bg-slate-800 text-white' : 'border border-slate-300 bg-white text-transparent'}">✓</span>
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-bold leading-snug">${t.title}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${count} esercizi</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderTypeFilters() {
+      const container = document.getElementById("types-list");
+      container.innerHTML = QUESTION_TYPES.map(tp => {
+        const count = QUESTIONS.filter(q => q.type === tp.id).length;
+        const checked = state.selectedTypes.has(tp.id);
+        return `
+          <button type="button" onclick="toggleType('${tp.id}')"
+            class="w-full text-left px-3 py-2.5 rounded-xl border transition flex items-center justify-between gap-2 ${checked ? 'border-slate-800 bg-slate-100/80 text-slate-900' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'}">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-4 h-4 rounded flex items-center justify-center text-[11px] font-bold shrink-0 ${checked ? 'bg-slate-800 text-white' : 'border border-slate-300 bg-white text-transparent'}">✓</span>
+              <span class="text-xs font-semibold truncate">${tp.label}</span>
+            </div>
+            <span class="text-[11px] font-bold text-slate-400 shrink-0">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectMode(mode) {
+      state.mode = mode;
+      const practiceBtn = document.getElementById("mode-practice");
+      const examBtn = document.getElementById("mode-exam");
+      const practiceBadge = document.getElementById("badge-mode-practice");
+      const examBadge = document.getElementById("badge-mode-exam");
+      const examOpts = document.getElementById("exam-options");
+      const countBox = document.getElementById("question-count-box");
+
+      if (mode === 'practice') {
+        practiceBtn.className = "text-left p-4 rounded-2xl border-2 border-slate-800 bg-slate-50 transition relative";
+        examBtn.className = "text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-400 bg-white transition relative";
+        practiceBadge.className = "w-5 h-5 rounded-full bg-slate-800 text-white flex items-center justify-center text-xs font-bold shrink-0";
+        examBadge.className = "w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0 text-transparent";
+        examOpts.classList.add("hidden");
+        countBox.classList.remove("hidden");
+      } else {
+        examBtn.className = "text-left p-4 rounded-2xl border-2 border-slate-800 bg-slate-50 transition relative";
+        practiceBtn.className = "text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-400 bg-white transition relative";
+        examBadge.className = "w-5 h-5 rounded-full bg-slate-800 text-white flex items-center justify-center text-xs font-bold shrink-0";
+        practiceBadge.className = "w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0 text-transparent";
+        examOpts.classList.remove("hidden");
+        countBox.classList.add("hidden");
+      }
+      updateSelectionSummary();
+    }
+
+    function setExamSize(size) {
+      state.examSize = size;
+      const b15 = document.getElementById("exam-size-15");
+      const b20 = document.getElementById("exam-size-20");
+      if (size === 15) {
+        b15.className = "px-2.5 py-1 rounded-lg bg-slate-800 text-white font-bold";
+        b20.className = "px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-slate-200";
+      } else {
+        b20.className = "px-2.5 py-1 rounded-lg bg-slate-800 text-white font-bold";
+        b15.className = "px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-slate-200";
+      }
+      updateSelectionSummary();
+    }
+
+    function toggleTopic(id) {
+      if (state.selectedTopics.has(id)) {
+        state.selectedTopics.delete(id);
+      } else {
+        state.selectedTopics.add(id);
+      }
+      renderTopicFilters();
+      updateSelectionSummary();
+    }
+
+    function toggleAllTopics() {
+      if (state.selectedTopics.size === TOPICS.length) {
+        state.selectedTopics.clear();
+        document.getElementById("btn-toggle-topics").textContent = "Seleziona tutti";
+      } else {
+        state.selectedTopics = new Set(TOPICS.map(t => t.id));
+        document.getElementById("btn-toggle-topics").textContent = "Deseleziona tutti";
+      }
+      renderTopicFilters();
+      updateSelectionSummary();
+    }
+
+    function toggleType(id) {
+      if (state.selectedTypes.has(id)) {
+        state.selectedTypes.delete(id);
+      } else {
+        state.selectedTypes.add(id);
+      }
+      renderTypeFilters();
+      updateSelectionSummary();
+    }
+
+    function toggleAllTypes() {
+      if (state.selectedTypes.size === QUESTION_TYPES.length) {
+        state.selectedTypes.clear();
+        document.getElementById("btn-toggle-types").textContent = "Tutte";
+      } else {
+        state.selectedTypes = new Set(QUESTION_TYPES.map(t => t.id));
+        document.getElementById("btn-toggle-types").textContent = "Nessuna";
+      }
+      renderTypeFilters();
+      updateSelectionSummary();
+    }
+
+    function setQuestionLimit(limit) {
+      state.questionLimit = limit;
+      document.querySelectorAll(".limit-btn").forEach(btn => {
+        const val = parseInt(btn.getAttribute("data-limit"), 10);
+        if (val === limit) {
+          btn.className = "limit-btn py-2 rounded-xl text-xs font-bold border-2 border-slate-800 bg-slate-100 text-slate-900 transition";
+        } else {
+          btn.className = "limit-btn py-2 rounded-xl text-xs font-bold border border-slate-200 hover:border-slate-400 transition";
+        }
+      });
+      updateSelectionSummary();
+    }
+
+    function getFilteredPool() {
+      return QUESTIONS.filter(q => state.selectedTopics.has(q.topic) && state.selectedTypes.has(q.type));
+    }
+
+    function updateSelectionSummary() {
+      const pool = getFilteredPool();
+      const badge = document.getElementById("filtered-available-badge");
+      const summaryText = document.getElementById("summary-selection-text");
+      const startBtn = document.getElementById("btn-start");
+
+      badge.textContent = `${pool.length} disponibili`;
+
+      if (pool.length === 0) {
+        summaryText.textContent = "Seleziona almeno un argomento e una tipologia di esercizio.";
+        summaryText.className = "font-bold text-rose-600";
+        startBtn.disabled = true;
+        startBtn.classList.add("opacity-50", "pointer-events-none");
+        return;
+      }
+
+      startBtn.disabled = false;
+      startBtn.classList.remove("opacity-50", "pointer-events-none");
+      summaryText.className = "font-bold text-slate-900";
+
+      if (state.mode === 'exam') {
+        const examCount = Math.min(state.examSize, pool.length);
+        summaryText.textContent = `Simulazione Verifica pronta: ${examCount} domande estratte dagli argomenti scelti.`;
+      } else {
+        const activeCount = state.questionLimit > 0 ? Math.min(state.questionLimit, pool.length) : pool.length;
+        summaryText.textContent = `Pronto per iniziare con ${activeCount} esercizi selezionati.`;
+      }
+    }
+
+    // ==================== SESSION LIFECYCLE ====================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startSession(customQuestions = null) {
+      let pool = customQuestions ? [...customQuestions] : shuffleArray(getFilteredPool());
+      if (!pool.length) return;
+
+      if (!customQuestions) {
+        if (state.mode === 'exam') {
+          pool = pool.slice(0, Math.min(state.examSize, pool.length));
+        } else if (state.questionLimit > 0) {
+          pool = pool.slice(0, Math.min(state.questionLimit, pool.length));
+        }
+      }
+
+      state.sessionQuestions = pool.map(q => ({ ...q }));
+      state.currentIndex = 0;
+      state.answers = {};
+      state.startTime = Date.now();
+      state.elapsedSeconds = 0;
+
+      // Setup UI views
+      document.getElementById("view-home").classList.add("hidden");
+      document.getElementById("view-results").classList.add("hidden");
+      document.getElementById("view-quiz").classList.remove("hidden");
+      document.getElementById("btn-home").classList.remove("hidden");
+
+      // Setup Timer
+      clearInterval(state.timerInterval);
+      const timerEl = document.getElementById("header-timer");
+      if (state.mode === 'exam' && document.getElementById("toggle-timer").checked) {
+        state.timerSeconds = 25 * 60;
+        timerEl.classList.remove("hidden");
+        timerEl.classList.add("flex");
+        updateTimerDisplay();
+        state.timerInterval = setInterval(() => {
+          state.timerSeconds--;
+          updateTimerDisplay();
+          if (state.timerSeconds <= 0) {
+            clearInterval(state.timerInterval);
+            finishSession(true);
+          }
+        }, 1000);
+      } else {
+        timerEl.classList.add("hidden");
+        timerEl.classList.remove("flex");
+      }
+
+      renderCurrentQuestion();
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, state.timerSeconds) / 60);
+      const secs = Math.max(0, state.timerSeconds) % 60;
+      document.getElementById("timer-display").textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function renderCurrentQuestion() {
+      const q = state.sessionQuestions[state.currentIndex];
+      const total = state.sessionQuestions.length;
+      const saved = state.answers[q.id];
+
+      // Header pills & progress
+      const modePill = document.getElementById("quiz-mode-pill");
+      if (state.mode === 'exam') {
+        modePill.textContent = "Simulazione Verifica";
+        modePill.className = "px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-xs";
+      } else {
+        modePill.textContent = "Allenamento Libero";
+        modePill.className = "px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-bold text-xs";
+      }
+
+      const topicObj = TOPICS.find(t => t.id === q.topic);
+      document.getElementById("quiz-topic-pill").textContent = topicObj ? topicObj.short : "";
+      document.getElementById("quiz-current-num").textContent = state.currentIndex + 1;
+      document.getElementById("quiz-total-num").textContent = total;
+      document.getElementById("quiz-progress-bar").style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+      // Type badge & prompt
+      const typeObj = QUESTION_TYPES.find(t => t.id === q.type);
+      const badgeEl = document.getElementById("question-type-badge");
+      badgeEl.textContent = typeObj ? typeObj.label : "";
+      badgeEl.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${typeObj ? typeObj.badgeColor : ''}`;
+
+      document.getElementById("question-prompt").textContent = q.prompt;
+      const hintEl = document.getElementById("question-hint");
+      if (q.hint) {
+        hintEl.textContent = q.hint;
+        hintEl.classList.remove("hidden");
+      } else {
+        hintEl.classList.add("hidden");
+      }
+
+      // Render Question Body by Type
+      const bodyEl = document.getElementById("question-body");
+      bodyEl.innerHTML = "";
+
+      if (q.type === "mcq") {
+        renderMCQ(q, bodyEl, saved);
+      } else if (q.type === "tf") {
+        renderTF(q, bodyEl, saved);
+      } else if (q.type === "cloze") {
+        renderCloze(q, bodyEl, saved);
+      } else if (q.type === "open") {
+        renderOpen(q, bodyEl, saved);
+      }
+
+      // Feedback & Buttons visibility
+      const feedbackBox = document.getElementById("feedback-box");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnVerify = document.getElementById("btn-verify");
+      const btnNext = document.getElementById("btn-next");
+
+      btnPrev.disabled = state.currentIndex === 0;
+      btnNext.textContent = state.currentIndex === total - 1 ? "Concludi e Vedi Risultati →" : "Prossima Domanda →";
+
+      if (state.mode === 'practice') {
+        if (saved && saved.isVerified) {
+          showFeedbackBox(q, saved);
+          btnVerify.classList.add("hidden");
+          btnNext.classList.remove("hidden");
+        } else {
+          feedbackBox.classList.add("hidden");
+          btnVerify.classList.remove("hidden");
+          btnVerify.textContent = q.type === 'open' ? "Confronta con la risposta modello" : "Verifica Risposta";
+          btnNext.classList.add("hidden");
+        }
+      } else {
+        feedbackBox.classList.add("hidden");
+        if (q.type === 'open' && (!saved || !saved.isVerified)) {
+          btnVerify.classList.remove("hidden");
+          btnVerify.textContent = "Confronta e Autovaluta";
+          btnNext.classList.add("hidden");
+        } else {
+          btnVerify.classList.add("hidden");
+          btnNext.classList.remove("hidden");
+        }
+      }
+    }
+
+    // ==================== RENDERERS BY TYPE (4 TYPES) ====================
+    function renderMCQ(q, container, saved) {
+      const isLocked = state.mode === 'practice' && saved && saved.isVerified;
+      const letters = ["A", "B", "C", "D"];
+
+      container.innerHTML = q.options.map((opt, idx) => {
+        const isSelected = saved && saved.userAnswer === idx;
+        let cardClass = "border-slate-200 hover:border-slate-400 bg-white";
+        let badgeClass = "bg-slate-100 text-slate-700";
+
+        if (isLocked) {
+          if (idx === q.correct) {
+            cardClass = "border-emerald-600 bg-emerald-50/80 text-emerald-950";
+            badgeClass = "bg-emerald-600 text-white";
+          } else if (isSelected && idx !== q.correct) {
+            cardClass = "border-rose-500 bg-rose-50/80 text-rose-950";
+            badgeClass = "bg-rose-600 text-white";
+          } else {
+            cardClass = "border-slate-200 bg-slate-50/50 opacity-65";
+          }
+        } else if (isSelected) {
+          cardClass = "border-slate-800 bg-slate-100/80 text-slate-950";
+          badgeClass = "bg-slate-800 text-white";
+        }
+
+        return `
+          <button type="button" ${isLocked ? 'disabled' : ''} onclick="selectMCQOption(${idx})"
+            class="w-full text-left p-4 rounded-xl border-2 transition flex items-start gap-3.5 ${cardClass}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${badgeClass}">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base font-medium leading-snug">${opt}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectMCQOption(idx) {
+      const q = state.sessionQuestions[state.currentIndex];
+      if (state.mode === 'practice' && state.answers[q.id]?.isVerified) return;
+      state.answers[q.id] = { userAnswer: idx, isVerified: false };
+      renderCurrentQuestion();
+    }
+
+    function renderTF(q, container, saved) {
+      const isLocked = state.mode === 'practice' && saved && saved.isVerified;
+      const choices = [
+        { val: true, label: "VERO", icon: "✓" },
+        { val: false, label: "FALSO", icon: "✕" }
+      ];
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          ${choices.map(c => {
+            const isSelected = saved && saved.userAnswer === c.val;
+            let btnClass = "border-slate-200 hover:border-slate-400 bg-white text-slate-800";
+            let iconClass = "bg-slate-100 text-slate-600";
+
+            if (isLocked) {
+              if (c.val === q.correct) {
+                btnClass = "border-emerald-600 bg-emerald-50 text-emerald-950";
+                iconClass = "bg-emerald-600 text-white";
+              } else if (isSelected && c.val !== q.correct) {
+                btnClass = "border-rose-500 bg-rose-50 text-rose-950";
+                iconClass = "bg-rose-600 text-white";
+              } else {
+                btnClass = "border-slate-200 bg-slate-50 opacity-60";
+              }
+            } else if (isSelected) {
+              btnClass = "border-slate-800 bg-slate-100 text-slate-950";
+              iconClass = "bg-slate-800 text-white";
+            }
+
+            return `
+              <button type="button" ${isLocked ? 'disabled' : ''} onclick="selectTFOption(${c.val})"
+                class="p-5 rounded-2xl border-2 transition flex items-center justify-center gap-3 font-extrabold text-base sm:text-lg ${btnClass}">
+                <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm ${iconClass}">${c.icon}</span>
+                <span>${c.label}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function selectTFOption(val) {
+      const q = state.sessionQuestions[state.currentIndex];
+      if (state.mode === 'practice' && state.answers[q.id]?.isVerified) return;
+      state.answers[q.id] = { userAnswer: val, isVerified: false };
+      renderCurrentQuestion();
+    }
+
+    function renderCloze(q, container, saved) {
+      const isLocked = state.mode === 'practice' && saved && saved.isVerified;
+      const userVals = (saved && saved.userAnswer) || [];
+
+      let sentenceHtml = "";
+      q.textParts.forEach((part, idx) => {
+        sentenceHtml += `<span>${part}</span>`;
+        if (idx < q.blanks.length) {
+          const blank = q.blanks[idx];
+          const chosen = userVals[idx] || "";
+          let selectClass = "border-slate-400 bg-white text-slate-900 font-bold";
+
+          if (isLocked) {
+            if (chosen === blank.correct) {
+              selectClass = "border-emerald-600 bg-emerald-100 text-emerald-950 font-bold";
+            } else {
+              selectClass = "border-rose-500 bg-rose-100 text-rose-950 font-bold";
+            }
+          }
+
+          sentenceHtml += `
+            <select ${isLocked ? 'disabled' : ''} onchange="selectClozeBlank(${idx}, this.value)"
+              class="inline-block mx-1 my-1 px-3 py-1.5 rounded-xl border-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-500 ${selectClass}">
+              <option value="">-- scegli --</option>
+              ${blank.options.map(opt => `<option value="${opt}" ${chosen === opt ? 'selected' : ''}>${opt}</option>`).join("")}
+            </select>
+          `;
+        }
+      });
+
+      container.innerHTML = `
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-base sm:text-lg leading-loose text-slate-800">
+          ${sentenceHtml}
+        </div>
+      `;
+    }
+
+    function selectClozeBlank(blankIdx, value) {
+      const q = state.sessionQuestions[state.currentIndex];
+      if (state.mode === 'practice' && state.answers[q.id]?.isVerified) return;
+      const current = state.answers[q.id]?.userAnswer ? [...state.answers[q.id].userAnswer] : [];
+      current[blankIdx] = value;
+      state.answers[q.id] = { userAnswer: current, isVerified: false };
+    }
+
+    function renderOpen(q, container, saved) {
+      const isVerified = saved && saved.isVerified;
+      const userText = (saved && saved.userAnswer) || "";
+
+      const lowerText = userText.toLowerCase();
+      const matchedKeywords = q.keywords.filter(kw => lowerText.includes(kw.toLowerCase()));
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">La tua risposta aperta:</label>
+            <textarea id="open-textarea" rows="4" ${isVerified ? 'readonly' : ''} oninput="updateOpenText(this.value)"
+              placeholder="Scrivi qui la tua risposta in modo chiaro e completo prima di confrontarla con il modello..."
+              class="w-full p-4 rounded-xl border-2 border-slate-200 focus:border-slate-600 focus:outline-none text-sm sm:text-base leading-relaxed ${isVerified ? 'bg-slate-50 text-slate-700' : 'bg-white'}">${userText}</textarea>
+          </div>
+
+          ${isVerified ? `
+            <div class="rounded-2xl border-2 border-slate-300 bg-slate-50 p-4 sm:p-5 space-y-3 fade-in">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Risposta modello per il confronto</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">
+                  Parole chiave individuate: ${matchedKeywords.length} / ${q.keywords.length}
+                </span>
+              </div>
+              <p class="text-sm text-slate-800 leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200">
+                ${q.modelAnswer}
+              </p>
+              <div class="flex flex-wrap gap-1.5 items-center">
+                <span class="text-xs font-semibold text-slate-500 mr-1">Concetti chiave:</span>
+                ${q.keywords.map(kw => {
+                  const hit = lowerText.includes(kw.toLowerCase());
+                  return `<span class="px-2 py-0.5 rounded-md text-xs font-bold ${hit ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-200/70 text-slate-600'}">${hit ? '✓ ' : ''}${kw}</span>`;
+                }).join("")}
+              </div>
+
+              <!-- Self Evaluation Buttons -->
+              <div class="pt-3 border-t border-slate-200 space-y-2">
+                <div class="text-xs font-bold text-slate-700">Come valuti la tua risposta rispetto al modello?</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <button type="button" onclick="setOpenSelfEval(1)"
+                    class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border-2 transition ${saved.score === 1 ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-emerald-200 bg-white text-emerald-800 hover:bg-emerald-50'}">
+                    ✓ Risposta completa / corretta (1 pt)
+                  </button>
+                  <button type="button" onclick="setOpenSelfEval(0.5)"
+                    class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border-2 transition ${saved.score === 0.5 ? 'border-amber-500 bg-amber-500 text-white' : 'border-amber-200 bg-white text-amber-800 hover:bg-amber-50'}">
+                    ~ Parziale (0.5 pt)
+                  </button>
+                  <button type="button" onclick="setOpenSelfEval(0)"
+                    class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border-2 transition ${saved.score === 0 ? 'border-rose-600 bg-rose-600 text-white' : 'border-rose-200 bg-white text-rose-800 hover:bg-rose-50'}">
+                    ✕ Da ripassare (0 pt)
+                  </button>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function updateOpenText(val) {
+      const q = state.sessionQuestions[state.currentIndex];
+      state.answers[q.id] = {
+        userAnswer: val,
+        isVerified: false,
+        score: undefined
+      };
+    }
+
+    function setOpenSelfEval(scoreVal) {
+      const q = state.sessionQuestions[state.currentIndex];
+      const existing = state.answers[q.id] || { userAnswer: "" };
+      state.answers[q.id] = {
+        ...existing,
+        isVerified: true,
+        score: scoreVal
+      };
+      renderCurrentQuestion();
+    }
+
+    // ==================== VERIFICATION & SCORING ====================
+    function evaluateQuestion(q, entry) {
+      if (!entry || entry.userAnswer === undefined || entry.userAnswer === null) {
+        return { score: 0, isCorrect: false, isPartial: false };
+      }
+
+      if (q.type === "mcq" || q.type === "tf") {
+        const ok = entry.userAnswer === q.correct;
+        return { score: ok ? 1 : 0, isCorrect: ok, isPartial: false };
+      }
+
+      if (q.type === "cloze") {
+        const totalBlanks = q.blanks.length;
+        let correctCount = 0;
+        for (let i = 0; i < totalBlanks; i++) {
+          if (entry.userAnswer[i] === q.blanks[i].correct) correctCount++;
+        }
+        const score = correctCount / totalBlanks;
+        return {
+          score,
+          isCorrect: correctCount === totalBlanks,
+          isPartial: correctCount > 0 && correctCount < totalBlanks
+        };
+      }
+
+      if (q.type === "open") {
+        const s = typeof entry.score === "number" ? entry.score : 0;
+        return {
+          score: s,
+          isCorrect: s === 1,
+          isPartial: s > 0 && s < 1
+        };
+      }
+
+      return { score: 0, isCorrect: false, isPartial: false };
+    }
+
+    function verifyCurrentAnswer() {
+      const q = state.sessionQuestions[state.currentIndex];
+      const entry = state.answers[q.id];
+
+      if (q.type === "mcq" || q.type === "tf") {
+        if (!entry || entry.userAnswer === undefined) {
+          showModal("Risposta mancante", "Seleziona un'opzione prima di verificare la risposta.", null, true);
+          return;
+        }
+      } else if (q.type === "cloze") {
+        const vals = entry && entry.userAnswer ? entry.userAnswer : [];
+        const allFilled = q.blanks.every((_, idx) => vals[idx] && vals[idx] !== "");
+        if (!allFilled) {
+          showModal("Spazi incompleti", "Seleziona una voce per ciascuno spazio vuoto prima di verificare.", null, true);
+          return;
+        }
+      } else if (q.type === "open") {
+        const txt = entry && entry.userAnswer ? entry.userAnswer.trim() : "";
+        if (txt.length < 5) {
+          showModal("Risposta troppo breve", "Scrivi una breve risposta nel riquadro prima di confrontarla con il modello.", null, true);
+          return;
+        }
+        const lower = txt.toLowerCase();
+        const hits = q.keywords.filter(k => lower.includes(k.toLowerCase())).length;
+        const suggestedScore = hits >= Math.ceil(q.keywords.length * 0.5) ? 1 : (hits > 0 ? 0.5 : 0);
+        state.answers[q.id] = {
+          userAnswer: txt,
+          isVerified: true,
+          score: suggestedScore
+        };
+        renderCurrentQuestion();
+        return;
+      }
+
+      const evalRes = evaluateQuestion(q, entry);
+      state.answers[q.id] = {
+        ...entry,
+        isVerified: true,
+        score: evalRes.score
+      };
+
+      renderCurrentQuestion();
+    }
+
+    function showFeedbackBox(q, saved) {
+      const box = document.getElementById("feedback-box");
+      const title = document.getElementById("feedback-title");
+      const exp = document.getElementById("feedback-explanation");
+      const evalRes = evaluateQuestion(q, saved);
+
+      box.classList.remove("hidden", "border-emerald-300", "bg-emerald-50", "text-emerald-950", "border-amber-300", "bg-amber-50", "text-amber-950", "border-rose-300", "bg-rose-50", "text-rose-950");
+
+      if (evalRes.isCorrect) {
+        box.classList.add("border-emerald-300", "bg-emerald-50", "text-emerald-950");
+        title.innerHTML = `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">✓</span><span>Risposta esatta!</span>`;
+      } else if (evalRes.isPartial) {
+        box.classList.add("border-amber-300", "bg-amber-50", "text-amber-950");
+        title.innerHTML = `<span class="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center text-xs">~</span><span>Risposta parzialmente corretta (${Math.round(evalRes.score * 100)}%)</span>`;
+      } else {
+        box.classList.add("border-rose-300", "bg-rose-50", "text-rose-950");
+        title.innerHTML = `<span class="w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs">✕</span><span>Risposta non corretta</span>`;
+      }
+
+      exp.textContent = q.explanation;
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.sessionQuestions.length - 1) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        finishSession(false);
+      }
+    }
+
+    // ==================== RESULTS & REPORT ====================
+    function finishSession(timeExpired = false) {
+      clearInterval(state.timerInterval);
+      state.elapsedSeconds = Math.round((Date.now() - state.startTime) / 1000);
+
+      let totalScore = 0;
+      const totalQuestions = state.sessionQuestions.length;
+      const topicStats = {};
+      const wrongQuestions = [];
+      const progress = loadProgress();
+
+      state.sessionQuestions.forEach(q => {
+        const entry = state.answers[q.id];
+        const evalRes = evaluateQuestion(q, entry);
+        totalScore += evalRes.score;
+
+        // Save best score in localStorage
+        const prevScore = progress.questionHistory[q.id] || 0;
+        progress.questionHistory[q.id] = Math.max(prevScore, evalRes.score);
+
+        if (!topicStats[q.topic]) {
+          topicStats[q.topic] = { total: 0, score: 0 };
+        }
+        topicStats[q.topic].total += 1;
+        topicStats[q.topic].score += evalRes.score;
+
+        if (evalRes.score < 1) {
+          wrongQuestions.push(q);
+        }
+      });
+
+      progress.sessionsCompleted += 1;
+      saveProgress(progress);
+      updateStatsBanner();
+
+      const pct = totalQuestions > 0 ? Math.round((totalScore / totalQuestions) * 100) : 0;
+      // Voto in decimi da 1.0 a 10.0 arrotondato al mezzo punto
+      const rawGrade = 1 + (totalScore / totalQuestions) * 9;
+      const roundedGrade = (Math.round(rawGrade * 2) / 2).toFixed(1);
+
+      // Update Results UI
+      document.getElementById("view-quiz").classList.add("hidden");
+      document.getElementById("header-timer").classList.add("hidden");
+      document.getElementById("header-timer").classList.remove("flex");
+      document.getElementById("view-results").classList.remove("hidden");
+
+      const badge = document.getElementById("results-badge");
+      if (pct >= 80) {
+        badge.textContent = timeExpired ? "Tempo scaduto • Ottimo risultato!" : "Preparazione eccellente!";
+        badge.className = "inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-100 text-emerald-800";
+      } else if (pct >= 60) {
+        badge.textContent = timeExpired ? "Tempo scaduto • Sufficiente" : "Buona base, rifinisci i dettagli";
+        badge.className = "inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-100 text-amber-800";
+      } else {
+        badge.textContent = timeExpired ? "Tempo scaduto • Da ripassare" : "Serve ancora un po' di ripasso";
+        badge.className = "inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-rose-100 text-rose-800";
+      }
+
+      document.getElementById("results-grade").textContent = `${roundedGrade} / 10`;
+      document.getElementById("results-percent").textContent = `${pct}% corrette`;
+      document.getElementById("results-raw").textContent = `${Number(totalScore.toFixed(1))} / ${totalQuestions}`;
+
+      const mins = Math.floor(state.elapsedSeconds / 60);
+      const secs = state.elapsedSeconds % 60;
+      document.getElementById("results-time").textContent = `Tempo: ${mins}m ${secs}s`;
+
+      // Retry wrong button
+      const retryBtn = document.getElementById("btn-retry-wrong");
+      if (wrongQuestions.length > 0) {
+        retryBtn.classList.remove("hidden");
+        document.getElementById("btn-retry-wrong-label").textContent = `Ripassa solo gli errori (${wrongQuestions.length})`;
+        state.lastWrongQuestions = wrongQuestions;
+      } else {
+        retryBtn.classList.add("hidden");
+        state.lastWrongQuestions = [];
+      }
+
+      // Render Topic Breakdown
+      const breakdownEl = document.getElementById("results-topics-breakdown");
+      breakdownEl.innerHTML = Object.entries(topicStats).map(([tId, st]) => {
+        const tObj = TOPICS.find(t => t.id === Number(tId));
+        const tPct = Math.round((st.score / st.total) * 100);
+        let barColor = "bg-emerald-600";
+        let statusText = "Ottimo";
+        if (tPct < 60) {
+          barColor = "bg-rose-500";
+          statusText = "Da ripassare";
+        } else if (tPct < 80) {
+          barColor = "bg-amber-500";
+          statusText = "Discreto";
+        }
+
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-800 truncate">${tObj ? tObj.title : ''}</span>
+              <span class="text-xs font-extrabold shrink-0 ${tPct < 60 ? 'text-rose-600' : (tPct < 80 ? 'text-amber-600' : 'text-emerald-700')}">${tPct}% (${statusText})</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full" style="width: ${tPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Render Question-by-Question Review
+      renderReviewList('all');
+    }
+
+    function filterReview(mode, btnEl) {
+      document.querySelectorAll(".review-filter-btn").forEach(btn => {
+        btn.className = "review-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200";
+      });
+      if (btnEl) {
+        btnEl.className = "review-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-white font-semibold";
+      }
+      renderReviewList(mode);
+    }
+
+    function renderReviewList(filterMode) {
+      const listEl = document.getElementById("results-questions-list");
+      const items = state.sessionQuestions.map((q, idx) => {
+        const entry = state.answers[q.id];
+        const evalRes = evaluateQuestion(q, entry);
+        return { q, idx, entry, evalRes };
+      }).filter(item => filterMode === 'all' || item.evalRes.score < 1);
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<p class="text-sm text-slate-500 italic py-4 text-center">Nessun errore in questa sezione!</p>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(({ q, idx, entry, evalRes }) => {
+        const topicObj = TOPICS.find(t => t.id === q.topic);
+        let statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✓ Corretta</span>`;
+        let borderCls = "border-slate-200";
+
+        if (evalRes.isPartial) {
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">~ Parziale (${Math.round(evalRes.score * 100)}%)</span>`;
+          borderCls = "border-amber-300 bg-amber-50/20";
+        } else if (!evalRes.isCorrect) {
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">✕ Errata / Omessa</span>`;
+          borderCls = "border-rose-300 bg-rose-50/20";
+        }
+
+        const solutionSummary = formatCorrectSolution(q, entry);
+
+        return `
+          <div class="p-4 sm:p-5 rounded-xl border ${borderCls} space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-500">#${idx + 1} • ${topicObj ? topicObj.short : ''}</span>
+              ${statusBadge}
+            </div>
+            <div class="font-bold text-sm sm:text-base text-slate-900">${q.prompt}</div>
+            <div class="text-xs sm:text-sm text-slate-700 bg-white p-3 rounded-lg border border-slate-100 space-y-1">
+              ${solutionSummary}
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed"><strong class="text-slate-800">Spiegazione:</strong> ${q.explanation}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function formatCorrectSolution(q, entry) {
+      if (q.type === "mcq") {
+        const userStr = entry && entry.userAnswer !== undefined ? q.options[entry.userAnswer] : "Nessuna risposta";
+        const corrStr = q.options[q.correct];
+        return `
+          <div><span class="font-semibold text-slate-500">La tua risposta:</span> ${userStr}</div>
+          <div><span class="font-semibold text-emerald-700">Risposta corretta:</span> ${corrStr}</div>
+        `;
+      }
+      if (q.type === "tf") {
+        const userStr = entry && entry.userAnswer !== undefined ? (entry.userAnswer ? "Vero" : "Falso") : "Nessuna risposta";
+        const corrStr = q.correct ? "Vero" : "Falso";
+        return `
+          <div><span class="font-semibold text-slate-500">La tua risposta:</span> ${userStr}</div>
+          <div><span class="font-semibold text-emerald-700">Risposta corretta:</span> ${corrStr}</div>
+        `;
+      }
+      if (q.type === "cloze") {
+        const fullSentence = q.textParts.map((part, i) =>
+          part + (i < q.blanks.length ? `<strong class="text-emerald-700 underline">[${q.blanks[i].correct}]</strong>` : "")
+        ).join("");
+        return `<div><span class="font-semibold text-emerald-700">Testo completo:</span> ${fullSentence}</div>`;
+      }
+      if (q.type === "open") {
+        const userTxt = entry && entry.userAnswer ? entry.userAnswer : "Nessuna risposta inserita";
+        return `
+          <div><span class="font-semibold text-slate-500">La tua risposta:</span> ${userTxt}</div>
+          <div class="mt-1"><span class="font-semibold text-emerald-700">Risposta modello:</span> ${q.modelAnswer}</div>
+        `;
+      }
+      return "";
+    }
+
+    function retryWrongQuestions() {
+      if (state.lastWrongQuestions && state.lastWrongQuestions.length > 0) {
+        startSession(shuffleArray(state.lastWrongQuestions));
+      }
+    }
+
+    function restartSameSession() {
+      startSession();
+    }
+
+    function goHome() {
+      clearInterval(state.timerInterval);
+      document.getElementById("view-quiz").classList.add("hidden");
+      document.getElementById("view-results").classList.add("hidden");
+      document.getElementById("btn-home").classList.add("hidden");
+      document.getElementById("header-timer").classList.add("hidden");
+      document.getElementById("header-timer").classList.remove("flex");
+      document.getElementById("view-home").classList.remove("hidden");
+    }
+
+    function confirmExitSession() {
+      showModal(
+        "Interrompere l'esercitazione?",
+        "Se torni alla schermata iniziale perderai i progressi della sessione corrente.",
+        () => {
+          closeModal();
+          goHome();
+        },
+        false
+      );
+    }
+
+    // ==================== CUSTOM MODAL ====================
+    function showModal(title, message, onConfirm, infoOnly = false) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-message").textContent = message;
+      const cancelBtn = document.getElementById("modal-cancel");
+      const confirmBtn = document.getElementById("modal-confirm");
+
+      if (infoOnly) {
+        cancelBtn.classList.add("hidden");
+        confirmBtn.textContent = "Ho capito";
+        confirmBtn.onclick = closeModal;
+      } else {
+        cancelBtn.classList.remove("hidden");
+        confirmBtn.textContent = "Conferma";
+        confirmBtn.onclick = onConfirm;
+      }
+
+      document.getElementById("custom-modal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("custom-modal").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
